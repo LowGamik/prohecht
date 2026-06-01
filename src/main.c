@@ -17,9 +17,11 @@ int main(int argc, char *argv[]){
 
     initSoldier(&pavel, "Pavel Holas", p, 4, i, 1);
 
+    addItemToSoldier(&pavel,i[0]);
+
     debugSoldier(&pavel);
 
-    pavel.items[0].useItem(&pavel);
+    pavel.items[1].useItem(&pavel);
 
     return 0;
 }

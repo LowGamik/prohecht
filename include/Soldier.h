@@ -23,5 +23,7 @@ struct Soldier{
 void initSoldier(Soldier *soldier, char *s_name, BodyPart *parts, unsigned int bp_count, Item *items, unsigned int itemCount);
 void debugSoldier(Soldier *soldier);
 void uselessFOO(Soldier *target);
+void addItemToSoldier(Soldier *soldier, Item item);
+void removeItemFromSoldier(Soldier *soldier, unsigned int id);
 
 #endif
