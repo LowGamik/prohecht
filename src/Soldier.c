@@ -12,10 +12,16 @@ void initSoldier(Soldier *soldier, char *s_name, BodyPart *parts, unsigned int b
     soldier->s_name[49] = '\0';
 
     soldier->bodyPartCount = bp_count;
-    soldier->parts = parts;
+    soldier->parts = (BodyPart *)malloc(bp_count*sizeof(BodyPart));
+    for(int i = 0; i < bp_count; i++){
+        soldier->parts[i] = parts[i];
+    }
 
     soldier->itemCount = itemCount;
-    soldier->items = items;
+    soldier->items = (Item *)malloc(itemCount*sizeof(Item));
+    for(int i = 0; i < itemCount; i++){
+        soldier->items[i] = items[i];
+    }
 }
 
 void debugSoldier(Soldier *soldier){
@@ -44,6 +50,7 @@ void addItemToSoldier(Soldier *soldier, Item item){
     }
     soldier->itemCount++;
     soldier->items = (Item *)realloc(soldier->items,soldier->itemCount*sizeof(Item));
+    soldier->items[soldier->itemCount-1] = item;
 }
 
 void removeItemFromSoldier(Soldier *soldier, unsigned int id){
@@ -53,4 +60,18 @@ void removeItemFromSoldier(Soldier *soldier, unsigned int id){
 
     soldier->itemCount--;
     soldier->items = (Item *)realloc(soldier->items,soldier->itemCount*sizeof(Item));
+    for(int i = id; i < soldier->itemCount; i++){
+        soldier->items[i] = soldier->items[i+1];
+    }
 }
+
+void printBodyParts(Soldier *soldier){
+    if(soldier == NULL){
+        return;
+    }
+    
+    for(int i = 0; i < soldier->bodyPartCount; i++){
+        printf("%d - BodyPart: %s | Health: %d\n", i+1, soldier->parts[i].bp_name, soldier->parts[i].bp_health);
+    }
+}
+

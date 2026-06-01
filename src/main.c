@@ -1,5 +1,5 @@
-#include <stdio.h>
 #include "../include/Soldier.h"
+#include "../include/Items.h"
 
 int main(int argc, char *argv[]){
     BodyPart p[] = {
@@ -18,10 +18,12 @@ int main(int argc, char *argv[]){
     initSoldier(&pavel, "Pavel Holas", p, 4, i, 1);
 
     addItemToSoldier(&pavel,i[0]);
+    addItemToSoldier(&pavel,swissKnife);
 
     debugSoldier(&pavel);
 
     pavel.items[1].useItem(&pavel);
+    pavel.items[2].useItem(&pavel);
 
     return 0;
 }
