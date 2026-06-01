@@ -9,11 +9,17 @@ int main(int argc, char *argv[]){
         {"Right Arm",20}
     };
 
+    Item i[] = {
+        {"Siliness",&uselessFOO}
+    };
+
     Soldier pavel;
 
-    initSoldier(&pavel, "Pavel Holas", p, 4);
+    initSoldier(&pavel, "Pavel Holas", p, 4, i, 1);
 
     debugSoldier(&pavel);
+
+    pavel.items[0].useItem(&pavel);
 
     return 0;
 }

@@ -2,8 +2,8 @@
 #include <string.h>
 #include "../include/Soldier.h"
 
-void initSoldier(Soldier *soldier, char *s_name, BodyPart *parts, unsigned int bp_count){
-    if(soldier == NULL || s_name == NULL || parts == NULL){
+void initSoldier(Soldier *soldier, char *s_name, BodyPart *parts, unsigned int bp_count, Item *items, unsigned int itemCount){
+    if(soldier == NULL || s_name == NULL || parts == NULL || items == NULL){
         return;
     }
 
@@ -12,6 +12,9 @@ void initSoldier(Soldier *soldier, char *s_name, BodyPart *parts, unsigned int b
 
     soldier->bodyPartCount = bp_count;
     soldier->parts = parts;
+
+    soldier->itemCount = itemCount;
+    soldier->items = items;
 }
 
 void debugSoldier(Soldier *soldier){
@@ -24,4 +27,8 @@ void debugSoldier(Soldier *soldier){
     for(int i = 0; i < soldier->bodyPartCount; i++){
         printf("BodyPart: %s | Health: %d\n", soldier->parts[i].bp_name, soldier->parts[i].bp_health);
     }
+}
+
+void uselessFOO(Soldier *target){
+    printf("%s said :3\n", target->s_name);
 }
